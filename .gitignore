@@ -1,0 +1,27 @@
+# 연구용 도감 및 대용량/비공개 폴더 제외 (절대 공개 업로드 금지)
+02 Research Atlas/
+03 Public Atlas/
+06 Backups/
+**/_version_backups/
+
+# 로컬 전용 설정, 승인 목록, 비밀값 및 환경 파일
+**/atlas-link.json
+**/qmyco-user-settings.json
+**/*approval*.json
+**/public-approval-private.json
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+
+# Python 캐시 및 OS 임시 파일
+**/__pycache__/
+**/*.py[cod]
+**/*$py.class
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 백업/배포 압축 파일
+**/*.zip
+**/*.bak

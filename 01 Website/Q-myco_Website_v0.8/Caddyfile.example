@@ -1,0 +1,19 @@
+{$QMYCO_DOMAIN} {
+    encode zstd gzip
+    @private path /admin.html /admin.js /api/state /api/save /api/sync
+    handle @private {
+        basic_auth {
+            {$QMYCO_ADMIN_USER} {$QMYCO_ADMIN_HASH}
+        }
+        reverse_proxy 127.0.0.1:8766 {
+            header_up X-Qmyco-Proxy {$QMYCO_PROXY_SECRET}
+            header_up -Authorization
+        }
+    }
+    handle {
+        reverse_proxy 127.0.0.1:8766 {
+            header_up -X-Qmyco-Proxy
+            header_up -Authorization
+        }
+    }
+}
